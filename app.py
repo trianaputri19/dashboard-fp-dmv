@@ -38,6 +38,104 @@ st.set_page_config(
     layout="wide",
 )
 
+# ---------------------------------------------------------------------------
+# Tampilan: tema "papan direktori mall"
+# ---------------------------------------------------------------------------
+ZONE_STRIP = "linear-gradient(90deg, #F49AC1 0 20%, #FFB38A 20% 40%, #7ED3B8 40% 60%, #A99BEF 60% 80%, #F6D57A 80% 100%)"
+
+st.markdown(
+    """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html, body, [data-testid="stAppViewContainer"], [data-testid="stSidebar"],
+[data-testid="stMarkdownContainer"], .stTextInput input, .stNumberInput input, button, label {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+[data-testid="stAppViewContainer"] { background: #FBFAFE; }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 2.2rem; max-width: 1320px; }
+
+h1, h2, h3, h4 { color: #2B3350; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; } h3 { font-size: 1.15rem; }
+
+/* Sidebar = papan penunjuk arah */
+[data-testid="stSidebar"] { background: #F3EFFB; border-right: 1px solid #E4DDF5; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stSidebar"] label p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 { color: #2B3350; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { opacity: .75; }
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 2px; }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 7px 10px; border-radius: 10px; width: 100%; transition: background .15s;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover { background: rgba(169,155,239,.18); }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background: #F6D57A; }
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p { color: #2B3350; font-weight: 700; }
+[data-testid="stSidebar"] hr { border-color: #E0D8F3; }
+.brand { padding: 4px 2px 10px 2px; }
+.brand-name { color: #2B3350; font-weight: 800; font-size: 1.15rem; line-height: 1.25; }
+.brand-sub { color: #7A7F99; font-size: .8rem; margin-top: 2px; }
+.brand-strip { height: 6px; border-radius: 3px; margin-top: 10px; background: ZONESTRIP; }
+
+/* Header halaman */
+.hero { background: linear-gradient(120deg, #F1ECFD 0%, #FDEFF5 55%, #FFF6E5 100%); border-radius: 18px; padding: 26px 30px 0 30px; margin-bottom: 22px; overflow: hidden; }
+.hero h1 { color: #2B3350; font-size: 1.85rem; line-height: 1.2; margin: 0 0 8px 0; padding: 0; }
+.hero p { color: #5C6380; font-size: .98rem; margin: 0 0 20px 0; max-width: 70ch; }
+.hero-strip { height: 8px; margin: 0 -30px; background: ZONESTRIP; }
+
+/* Kartu angka */
+[data-testid="stMetric"] {
+    background: #fff; border-radius: 14px; padding: 14px 18px;
+    border-left: 6px solid #A99BEF; box-shadow: 0 1px 3px rgba(15,39,71,.08);
+}
+[data-testid="stColumn"]:nth-child(5n+1) [data-testid="stMetric"] { border-left-color: #F49AC1; }
+[data-testid="stColumn"]:nth-child(5n+2) [data-testid="stMetric"] { border-left-color: #7ED3B8; }
+[data-testid="stColumn"]:nth-child(5n+3) [data-testid="stMetric"] { border-left-color: #F6D57A; }
+[data-testid="stColumn"]:nth-child(5n+4) [data-testid="stMetric"] { border-left-color: #A99BEF; }
+[data-testid="stColumn"]:nth-child(5n+5) [data-testid="stMetric"] { border-left-color: #FFB38A; }
+[data-testid="stMetricValue"] { color: #2B3350; font-weight: 800; }
+
+/* Grafik & tabel di atas kartu putih */
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {
+    background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 1px 3px rgba(15,39,71,.06);
+}
+
+/* Tab */
+.stTabs [data-baseweb="tab-list"] { gap: 6px; }
+.stTabs [data-baseweb="tab"] { font-weight: 600; border-radius: 10px 10px 0 0; padding: 8px 14px; }
+.stTabs [aria-selected="true"] { color: #6B5BC4; }
+
+/* Direktori segmen (halaman depan) */
+.directory { display: flex; height: 64px; border-radius: 14px; overflow: hidden; margin: 6px 0 8px 0; }
+.zone { display: flex; flex-direction: column; justify-content: center; padding: 0 12px;
+        color: #2B3350; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zone b { font-size: 1.15rem; line-height: 1.1; }
+.zone span { font-size: .78rem; opacity: .95; overflow: hidden; text-overflow: ellipsis; }
+.zone.dark { color: #0F2747; }
+.seg-card { background: #fff; border-radius: 16px; padding: 22px 24px; border-top: 8px solid #A99BEF;
+            box-shadow: 0 1px 3px rgba(15,39,71,.08); height: 100%; }
+.seg-card h3 { margin: 0 0 4px 0; }
+.seg-card .badge { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: .8rem;
+                   font-weight: 700; margin-bottom: 14px; }
+.seg-card .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 6px 0 16px 0; }
+.seg-card .stats div { font-size: .82rem; color: #5C6B80; }
+.seg-card .stats b { display: block; font-size: 1.35rem; color: #0F2747; }
+.seg-card p { color: #1B2440; font-size: .95rem; line-height: 1.55; margin: 0; }
+.note { color: #5C6B80; font-size: .85rem; }
+</style>
+""".replace("ZONESTRIP", ZONE_STRIP),
+    unsafe_allow_html=True,
+)
+
+
+def hero(title: str, subtitle: str = ""):
+    sub = f"<p>{subtitle}</p>" if subtitle else "<p></p>"
+    st.markdown(f'<div class="hero"><h1>{title}</h1>{sub}<div class="hero-strip"></div></div>',
+                unsafe_allow_html=True)
+
 RANDOM_STATE = 42
 APP_DIR = Path(__file__).parent
 
@@ -56,11 +154,14 @@ def find_data_file():
 DATA_PATH = find_data_file()
 
 # Palet kategorikal (urutan tetap, tidak di-cycle) + simbol sebagai encoding kedua
-PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac",
-           "#008a17", "#6a4ce2", "#ec4647", "#5a6b7d", "#9c6b30"]
+# Warna "zona" seperti papan direktori mall; urutan mengikuti nomor cluster (k = 5):
+# 0 Impulsif, 1 Hemat Pend. Rendah, 2 Standar, 3 Premium, 4 Hemat Pend. Tinggi (emas = potensi)
+PALETTE = ["#F49AC1", "#FFB38A", "#7ED3B8", "#A99BEF", "#F6D57A",
+           "#8EC5F2", "#A8DDA0", "#F2A0A0", "#5C6B80", "#9C6B30"]
+INK = "#2B3350"
 SYMBOLS = ["circle", "square", "diamond", "triangle-up", "cross",
            "x", "star", "hexagon", "triangle-down", "pentagon"]
-GENDER_COLORS = {"Female": "#ee7fac", "Male": "#257de0"}
+GENDER_COLORS = {"Female": "#F49AC1", "Male": "#8EC5F2"}
 NEUTRAL = "#5a6b7d"
 
 FEATURE_LABELS = {
@@ -78,17 +179,21 @@ METHOD_NAMES = {
 
 PLOT_LAYOUT = dict(
     template="plotly_white",
-    font=dict(family="Inter, Segoe UI, sans-serif", size=13, color="#191919"),
-    margin=dict(l=10, r=10, t=50, b=10),
-    hoverlabel=dict(bgcolor="white", font_size=12),
+    font=dict(family="Plus Jakarta Sans, Segoe UI, sans-serif", size=13, color="#1B2440"),
+    title_font=dict(size=16, color=INK),
+    colorway=PALETTE,
+    paper_bgcolor="#FFFFFF",
+    plot_bgcolor="#FFFFFF",
+    margin=dict(l=14, r=14, t=56, b=14),
+    hoverlabel=dict(bgcolor="white", font_size=12, font_family="Plus Jakarta Sans, sans-serif"),
 )
 
 
 def style(fig, height=420, **kw):
     layout = {**PLOT_LAYOUT, **kw}
     fig.update_layout(**layout, height=height)
-    fig.update_xaxes(showgrid=True, gridcolor="#eceff3", zeroline=False)
-    fig.update_yaxes(showgrid=True, gridcolor="#eceff3", zeroline=False)
+    fig.update_xaxes(showgrid=True, gridcolor="#EDF1F7", zeroline=False, linecolor="#C9D3E3")
+    fig.update_yaxes(showgrid=True, gridcolor="#EDF1F7", zeroline=False, linecolor="#C9D3E3")
     return fig
 
 
@@ -347,6 +452,15 @@ PRIORITY = {
 }
 
 
+def rec_text(seg: str) -> str:
+    v = RECOMMENDATIONS.get(seg, "")
+    if isinstance(v, (list, tuple)):
+        v = " ".join(str(x) for x in v)
+    elif isinstance(v, dict):
+        v = " ".join(str(x) for x in v.values())
+    return str(v)
+
+
 def priority_of(seg: str):
     return PRIORITY.get(seg, (99, "-", "Tentukan strategi sesuai karakteristik segmen."))
 
@@ -431,8 +545,12 @@ NUM = ["Age", "Annual_Income", "Spending_Score"]
 # ---------------------------------------------------------------------------
 # Sidebar
 # ---------------------------------------------------------------------------
-st.sidebar.title("🛍️ Segmentasi Pelanggan")
-st.sidebar.caption("Final Project Data Mining & Visualisasi")
+st.sidebar.markdown(
+    '<div class="brand"><div class="brand-name">🛍️ Direktori Segmen<br>Pelanggan Mall</div>'
+    '<div class="brand-sub">Final Project Data Mining &amp; Visualisasi</div>'
+    '<div class="brand-strip"></div></div>',
+    unsafe_allow_html=True,
+)
 PAGES = [
     "1. Latar Belakang",
     "2. Preprocessing Data",
@@ -448,7 +566,7 @@ PAGES = [
 page = st.sidebar.radio("Navigasi", PAGES, label_visibility="collapsed")
 
 st.sidebar.divider()
-st.sidebar.subheader("⚙️ Pengaturan model")
+st.sidebar.markdown("**⚙️ Pengaturan model**")
 feat_opt = st.sidebar.selectbox(
     "Fitur clustering",
     ["Pendapatan + Spending Score", "Usia + Pendapatan + Spending Score"],
@@ -467,98 +585,160 @@ results = {m: run_clustering(df, FEATURES, m, K) for m in METHOD_NAMES}
 # 1. LATAR BELAKANG
 # ===========================================================================
 if page == PAGES[0]:
-    st.title("Identifikasi Segmen Pelanggan Prioritas dan Potensi Tersembunyi pada Pusat Perbelanjaan")
-    st.caption("Menggunakan K-Means, Hierarchical Clustering (Ward) dan Gaussian Mixture Model, "
-               "diinterpretasikan dengan Decision Tree")
+    hero("Identifikasi Segmen Pelanggan Prioritas dan Potensi Tersembunyi pada Pusat Perbelanjaan",
+         "Segmentasi 200 pelanggan mall dengan K-Means, Hierarchical Clustering (Ward) dan "
+         "Gaussian Mixture Model, lalu diterjemahkan menjadi aturan Decision Tree dan prioritas promosi.")
 
     _lab = run_clustering(df, ("Annual_Income", "Spending_Score"), "kmeans", 5)[0]
     _prof = profile_table(df, _lab)
-    _hid = _prof[_prof["Segmen"] == "Hemat Berpenghasilan Tinggi"]
+    seg_color = {r.Segmen: PALETTE[c % 10] for c, r in _prof.iterrows()}
+    short = {
+        "Impulsif / Konsumtif": "Impulsif",
+        "Hemat Berpenghasilan Rendah": "Hemat · pendapatan rendah",
+        "Pelanggan Standar": "Standar",
+        "Premium (Target Utama)": "Premium",
+        "Hemat Berpenghasilan Tinggi": "Hemat · pendapatan tinggi",
+    }
 
+    tiny = {**short, "Hemat Berpenghasilan Rendah": "Hemat",
+            "Hemat Berpenghasilan Tinggi": "Hemat · tinggi"}
+    # Papan direktori: 200 pelanggan dibagi ke 5 zona segmen, diurutkan menurut prioritas
+    order = sorted(_prof.index, key=lambda c: priority_of(_prof.loc[c, "Segmen"])[0])
+    zones = []
+    for c in order:
+        r = _prof.loc[c]
+        dark = " dark" if PALETTE[c % 10] in ("#F6D57A",) else ""
+        zones.append(
+            f'<div class="zone{dark}" style="width:{r["Proporsi (%)"]:.1f}%;background:{PALETTE[c % 10]}" '
+            f'title="{r["Segmen"]}: {int(r["Jumlah"])} pelanggan">'
+            f'<b>{int(r["Jumlah"])}</b><span>{tiny.get(r["Segmen"], r["Segmen"])}</span></div>'
+        )
+    st.markdown("### Peta 200 pelanggan mall")
+    st.markdown('<div class="directory">' + "".join(zones) + "</div>"
+                '<div class="note">Lebar setiap zona sebanding dengan jumlah pelanggannya. '
+                'Urutan dari kiri mengikuti prioritas promosi.</div>', unsafe_allow_html=True)
+    st.write("")
+
+    hid = _prof[_prof["Segmen"] == "Hemat Berpenghasilan Tinggi"].iloc[0]
+    prem = _prof[_prof["Segmen"] == "Premium (Target Utama)"].iloc[0]
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Jumlah pelanggan", f"{len(df)}")
-    c2.metric("Segmen ditemukan", "5")
-    if len(_hid):
-        c3.metric("Pelanggan potensi tersembunyi", f"{int(_hid['Jumlah'].iloc[0])}",
-                  f"{_hid['Proporsi (%)'].iloc[0]:.1f}% dari pelanggan", delta_color="off")
-        c4.metric("Rata-rata pendapatan mereka", f"{_hid['Rata-rata Pendapatan (k$)'].iloc[0]:.1f} k$",
-                  f"spending score hanya {_hid['Rata-rata Spending Score'].iloc[0]:.1f}", delta_color="off")
+    c1.metric("Pelanggan dianalisis", f"{len(df)}")
+    c2.metric("Segmen terbentuk", "5", "Silhouette 0,555", delta_color="off")
+    c3.metric("Potensi tersembunyi", f"{int(hid['Jumlah'])}",
+              f"{hid['Proporsi (%)']:.1f}% dari total", delta_color="off")
+    c4.metric("Gap vs Premium",
+              f"{prem['Rata-rata Spending Score'] - hid['Rata-rata Spending Score']:.0f} poin",
+              "spending score", delta_color="off",
+              help=f"Pendapatan rata-rata {hid['Rata-rata Pendapatan (k$)']:.1f} k$ vs "
+                   f"{prem['Rata-rata Pendapatan (k$)']:.1f} k$ (Premium).")
 
-    st.subheader("Latar Belakang Permasalahan")
-    st.markdown(
-        """
-Pusat perbelanjaan (*mall*) kini tidak hanya bersaing dengan mall lain, tetapi juga dengan
-*e-commerce* yang menawarkan kemudahan belanja dari rumah. Di sisi lain, **anggaran promosi selalu
-terbatas**. Memberikan promosi yang sama kepada semua pelanggan (*mass marketing*) membuat anggaran
-tersebar ke pelanggan yang sebenarnya tidak akan merespons, sementara pelanggan yang paling berharga
-justru tidak mendapat perhatian khusus.
+    st.markdown("### Jelajahi segmen")
+    names = [_prof.loc[c, "Segmen"] for c in order]
+    pick = st.segmented_control("Pilih segmen", names, default="Hemat Berpenghasilan Tinggi",
+                                format_func=lambda n: short.get(n, n), label_visibility="collapsed")
+    pick = pick or "Hemat Berpenghasilan Tinggi"
+    cid = int(_prof.index[_prof["Segmen"] == pick][0])
+    r = _prof.loc[cid]
+    col = PALETTE[cid % 10]
+    rank, aksi, alasan = priority_of(pick)
+    left, right = st.columns([2, 3])
+    with left:
+        st.markdown(
+            f'''<div class="seg-card" style="border-top-color:{col}">
+<h3>{pick}</h3>
+<span class="badge" style="background:{col}55;color:{INK}">Prioritas {rank} · {aksi}</span>
+<div class="stats">
+  <div>Jumlah pelanggan<b>{int(r["Jumlah"])} ({r["Proporsi (%)"]:.1f}%)</b></div>
+  <div>Rata-rata usia<b>{r["Rata-rata Usia"]:.1f} th</b></div>
+  <div>Rata-rata pendapatan<b>{r["Rata-rata Pendapatan (k$)"]:.1f} k$</b></div>
+  <div>Rata-rata spending score<b>{r["Rata-rata Spending Score"]:.1f}</b></div>
+</div>
+<p><b>Kenapa prioritas ini:</b> {alasan}</p>
+<p style="margin-top:10px"><b>Strategi:</b> {rec_text(pick)}</p>
+</div>''',
+            unsafe_allow_html=True,
+        )
+    with right:
+        fig = go.Figure()
+        others = df[_lab != cid]
+        sel = df[_lab == cid]
+        fig.add_trace(go.Scatter(
+            x=others.Annual_Income, y=others.Spending_Score, mode="markers", name="Segmen lain",
+            marker=dict(size=9, color="#D5DCE8", line=dict(width=1, color="white")),
+            hovertemplate="Pendapatan %{x} k$<br>Spending %{y}<extra>Segmen lain</extra>"))
+        fig.add_trace(go.Scatter(
+            x=sel.Annual_Income, y=sel.Spending_Score, mode="markers", name=short.get(pick, pick),
+            marker=dict(size=12, color=col, line=dict(width=1.5, color="white"), symbol=SYMBOLS[cid % 10]),
+            customdata=np.stack([sel.CustomerID, sel.Age, sel.Gender], axis=-1),
+            hovertemplate=("ID %{customdata[0]} · %{customdata[2]}, %{customdata[1]} th<br>"
+                           "Pendapatan %{x} k$<br>Spending %{y}<extra></extra>")))
+        fig.update_xaxes(title="Pendapatan tahunan (k$)")
+        fig.update_yaxes(title="Spending score")
+        show(style(fig, height=380, title=f"Posisi segmen {short.get(pick, pick)} di antara 200 pelanggan",
+                   legend=dict(orientation="h", yanchor="bottom", y=1.0, x=0)))
 
-Pertanyaan yang sebenarnya dihadapi pengelola mall bukan sekadar *"siapa pelanggan kita?"*, melainkan:
+    st.markdown("### Tentang analisis ini")
+    t1, t2, t3, t4 = st.tabs(["Masalah", "Solusi", "Tujuan", "Dataset"])
+    with t1:
+        st.markdown(
+            """
+Pusat perbelanjaan kini bersaing dengan mall lain sekaligus dengan *e-commerce*, sementara
+**anggaran promosi selalu terbatas**. Promosi yang sama untuk semua pelanggan membuat anggaran
+tersebar ke pelanggan yang belum tentu merespons.
 
-> **Pelanggan mana yang paling layak diprioritaskan, dan pelanggan mana yang memiliki potensi besar
+Pertanyaan yang dijawab dashboard ini:
+
+> **Pelanggan mana yang paling layak diprioritaskan, dan pelanggan mana yang punya potensi besar
 > tetapi belum tergarap?**
 
-Pelanggan dengan **pendapatan tinggi tetapi tingkat belanja rendah** adalah contoh potensi yang
-tersembunyi: mereka mampu membeli, tetapi belum berbelanja di mall. Tanpa analisis data, kelompok ini
-sulit dikenali karena dalam laporan penjualan mereka terlihat sama seperti pelanggan biasa.
-
-Data keanggotaan mall berisi **gender, usia, pendapatan tahunan** dan **spending score** (skor 1-100
-berdasarkan perilaku belanja), tanpa label kelompok. Karena itu digunakan **unsupervised learning
-(analisis cluster)** untuk menemukan segmen yang tersembunyi di dalam data.
+Pelanggan berpendapatan tinggi dengan belanja rendah adalah contoh potensi tersembunyi: mereka mampu
+membeli tetapi belum berbelanja di mall. Data tidak memiliki label kelompok, sehingga digunakan
+analisis cluster (*unsupervised learning*).
 """
-    )
-    st.subheader("Solusi yang Ditawarkan")
-    st.markdown(
-        """
-Kerangka analisis terdiri dari tiga lapis:
-
-1. **Menemukan segmen** dengan tiga metode clustering yang berbeda pendekatannya, lalu membandingkannya:
-   - **K-Means** - berbasis centroid; sederhana dan centroid-nya mudah dijelaskan sebagai "profil rata-rata" segmen.
-   - **Hierarchical Clustering (Ward)** - tidak bergantung inisialisasi acak; dendrogram dipakai untuk
-     memvalidasi jumlah segmen.
-   - **Gaussian Mixture Model (GMM)** - *soft clustering* yang memberi **probabilitas keanggotaan**,
-     sehingga dapat menemukan pelanggan "perbatasan" yang paling mudah dipindahkan ke segmen lebih bernilai.
-2. **Menjelaskan segmen** dengan **Decision Tree**: label cluster dijadikan target, sehingga diperoleh
-   aturan JIKA-MAKA yang mudah dipahami pihak non-statistik.
-3. **Menyusun prioritas**: setiap segmen diberi peringkat prioritas dan strategi pemasaran,
-   termasuk daftar pelanggan yang menjadi target aktivasi.
+        )
+    with t2:
+        st.markdown(
+            """
+1. **Menemukan segmen** dengan tiga metode yang berbeda pendekatannya:
+   **K-Means** (berbasis centroid), **Hierarchical Clustering Ward** (dendrogram, tanpa inisialisasi acak),
+   dan **Gaussian Mixture Model** (probabilitas keanggotaan untuk menemukan pelanggan perbatasan).
+2. **Menjelaskan segmen** dengan **Decision Tree**, sehingga diperoleh aturan JIKA–MAKA yang mudah dipahami.
+3. **Menyusun prioritas** promosi untuk setiap segmen, lengkap dengan daftar pelanggan target.
 """
-    )
-    st.subheader("Tujuan Analisis")
-    st.markdown(
-        """
-1. Mendeskripsikan karakteristik pelanggan mall melalui statistika deskriptif dan visualisasi.
+        )
+    with t3:
+        st.markdown(
+            """
+1. Mendeskripsikan karakteristik pelanggan dengan statistika deskriptif dan visualisasi.
 2. Menentukan fitur yang relevan dan jumlah segmen optimal.
-3. Membandingkan kinerja K-Means, Hierarchical Clustering dan GMM berdasarkan Silhouette,
-   Davies-Bouldin dan Calinski-Harabasz Index.
-4. Mengidentifikasi **segmen prioritas** dan **segmen berpotensi tersembunyi**, serta pelanggan
-   "perbatasan" yang paling mudah ditingkatkan nilainya.
-5. Menyusun aturan segmentasi yang mudah ditafsirkan menggunakan Decision Tree.
-6. Membangun aplikasi interaktif (Streamlit) untuk eksplorasi dan prediksi segmen pelanggan baru.
+3. Membandingkan K-Means, Hierarchical Clustering (Ward) dan GMM.
+4. Mengidentifikasi segmen prioritas, segmen berpotensi tersembunyi, dan pelanggan perbatasan.
+5. Menyusun aturan segmentasi dengan Decision Tree.
+6. Membangun aplikasi Streamlit untuk eksplorasi dan prediksi segmen pelanggan baru.
 """
-    )
-    st.subheader("Deskripsi Dataset")
-    st.markdown(
-        "Sumber: [Kaggle - Mall Customer Segmentation Data]"
-        "(https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)"
-    )
-    st.dataframe(pd.DataFrame({
-        "Variabel": ["CustomerID", "Genre (Gender)", "Age", "Annual Income (k$)", "Spending Score (1-100)"],
-        "Tipe": ["Nominal (ID)", "Kategorik (nominal)", "Numerik (rasio)", "Numerik (rasio)", "Numerik (interval)"],
-        "Keterangan": [
-            "ID unik pelanggan",
-            "Jenis kelamin pelanggan (Male/Female)",
-            "Usia pelanggan (tahun)",
-            "Pendapatan tahunan pelanggan dalam ribuan dolar",
-            "Skor 1-100 dari mall berdasarkan perilaku dan jumlah belanja",
-        ],
-    }), hide_index=True, width="stretch")
+        )
+    with t4:
+        st.markdown(
+            "Sumber: [Kaggle – Mall Customer Segmentation Data]"
+            "(https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)"
+        )
+        st.dataframe(pd.DataFrame({
+            "Variabel": ["CustomerID", "Genre (Gender)", "Age", "Annual Income (k$)", "Spending Score (1-100)"],
+            "Tipe": ["Nominal (ID)", "Kategorik (nominal)", "Numerik (rasio)", "Numerik (rasio)", "Numerik (interval)"],
+            "Keterangan": [
+                "ID unik pelanggan",
+                "Jenis kelamin pelanggan (Male/Female)",
+                "Usia pelanggan (tahun)",
+                "Pendapatan tahunan pelanggan dalam ribuan dolar",
+                "Skor 1-100 dari mall berdasarkan perilaku dan jumlah belanja",
+            ],
+        }), hide_index=True, width="stretch")
 
 # ===========================================================================
 # 2. PREPROCESSING
 # ===========================================================================
 elif page == PAGES[1]:
-    st.title("Preprocessing Data")
+    hero("Preprocessing Data", "Membersihkan dan menyiapkan 200 data pelanggan sebelum dianalisis.")
 
     st.subheader("a. Data mentah")
     st.dataframe(raw, width="stretch", height=260)
@@ -628,7 +808,7 @@ elif page == PAGES[1]:
 # 3. STATISTIK & VISUALISASI
 # ===========================================================================
 elif page == PAGES[2]:
-    st.title("Summary Statistics dan Visualisasi")
+    hero("Summary Statistics dan Visualisasi", "Kenali pelanggan dulu: usia, pendapatan, gaya belanja, dan perbedaan antar-gender.")
 
     f1, f2 = st.columns(2)
     g_sel = f1.multiselect("Filter gender", ["Female", "Male"], default=["Female", "Male"])
@@ -714,7 +894,7 @@ elif page == PAGES[2]:
         lbl = [FEATURE_LABELS[c] for c in corr.columns]
         fig = go.Figure(go.Heatmap(
             z=corr.values, x=lbl, y=lbl, zmin=-1, zmax=1, text=corr.round(3).values,
-            texttemplate="%{text}", colorscale=[[0, "#ec4647"], [0.5, "#f2f2f2"], [1, "#257de0"]],
+            texttemplate="%{text}", colorscale=[[0, "#F49AC1"], [0.5, "#F4F6FA"], [1, "#8EC5F2"]],
             hovertemplate="%{y} vs %{x}: %{z:.3f}<extra></extra>"))
         show(style(fig, height=480, title="Matriks korelasi Pearson"))
         st.markdown(
@@ -728,7 +908,7 @@ elif page == PAGES[2]:
 # 4. FEATURE SELECTION
 # ===========================================================================
 elif page == PAGES[3]:
-    st.title("Feature Selection dan Feature Extraction")
+    hero("Feature Selection dan Feature Extraction", "Variabel mana yang paling membedakan kelompok pelanggan?")
     st.markdown(
         """
 Pemilihan fitur dilakukan dengan mempertimbangkan (1) relevansi bisnis, (2) korelasi dan
@@ -831,7 +1011,7 @@ perbedaan antar-gender, (3) **statistik Hopkins** untuk mengukur kecenderungan c
 # 5. PEMODELAN
 # ===========================================================================
 elif page == PAGES[4]:
-    st.title("Analisis dan Pemodelan (Clustering)")
+    hero("Analisis dan Pemodelan (Clustering)", "Atur metode dan jumlah cluster di sidebar, lalu lihat hasilnya berubah.")
     st.caption(f"Fitur: {', '.join(FEATURE_LABELS[f] for f in FEATURES)} · data distandardisasi (Z-score)")
 
     st.subheader("a. Penentuan jumlah cluster optimal")
@@ -983,7 +1163,7 @@ elif page == PAGES[4]:
 # 6. EVALUASI
 # ===========================================================================
 elif page == PAGES[5]:
-    st.title("Evaluasi dan Perbandingan Metode")
+    hero("Evaluasi dan Perbandingan Metode", "K-Means, Ward, dan GMM diadu dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz.")
     st.markdown(
         """
 | Metrik | Rentang | Interpretasi |
@@ -1018,7 +1198,7 @@ elif page == PAGES[5]:
     ari = np.array([[adjusted_rand_score(results[a][0], results[b][0]) for b in ms] for a in ms])
     names = [METHOD_NAMES[m] for m in ms]
     fig = go.Figure(go.Heatmap(z=ari, x=names, y=names, zmin=0, zmax=1, text=ari.round(3),
-                               texttemplate="%{text}", colorscale=[[0, "#f2f7fd"], [1, "#1b5fb0"]],
+                               texttemplate="%{text}", colorscale=[[0, "#F7F4FE"], [1, "#8B78E0"]],
                                hovertemplate="%{y} vs %{x}: ARI = %{z:.3f}<extra></extra>"))
     show(style(fig, height=380, title="Adjusted Rand Index antar-metode"))
     st.caption("ARI = 1 berarti dua metode menghasilkan pembagian cluster yang identik; "
@@ -1060,7 +1240,7 @@ elif page == PAGES[6]:
     from sklearn.tree import plot_tree
     import matplotlib.pyplot as plt
 
-    st.title("Interpretasi Segmen dengan Decision Tree")
+    hero("Interpretasi Segmen dengan Decision Tree", "Segmen diterjemahkan menjadi aturan JIKA–MAKA yang bisa dipakai tim pemasaran.")
     st.markdown(
         """
 Hasil clustering berupa nomor cluster yang sulit dijelaskan ke pihak manajemen. Untuk itu, label
@@ -1119,7 +1299,7 @@ yang menunjukkan variabel apa yang paling menentukan suatu segmen.
     cm = confusion_matrix(yte, pred, labels=list(range(K)))
     lbl = [f"C{c}" for c in range(K)]
     fig = go.Figure(go.Heatmap(z=cm, x=lbl, y=lbl, text=cm, texttemplate="%{text}",
-                               colorscale=[[0, "#f2f7fd"], [1, "#1b5fb0"]], showscale=False,
+                               colorscale=[[0, "#F7F4FE"], [1, "#8B78E0"]], showscale=False,
                                hovertemplate="Aktual %{y} → Prediksi %{x}: %{z}<extra></extra>"))
     fig.update_xaxes(title="Prediksi Decision Tree")
     fig.update_yaxes(title="Cluster K-Means (aktual)", autorange="reversed")
@@ -1142,7 +1322,7 @@ yang menunjukkan variabel apa yang paling menentukan suatu segmen.
 # 8. PRIORITAS & POTENSI TERSEMBUNYI
 # ===========================================================================
 elif page == PAGES[7]:
-    st.title("Prioritas Segmen dan Potensi Tersembunyi")
+    hero("Prioritas Segmen dan Potensi Tersembunyi", "Ke mana anggaran promosi sebaiknya diarahkan lebih dulu.")
     labels = results["kmeans"][0]
     prof = profile_table(df, labels)
     known = prof["Segmen"].isin(PRIORITY.keys()).all()
@@ -1278,7 +1458,7 @@ elif page == PAGES[7]:
 # 9. PREDIKSI
 # ===========================================================================
 elif page == PAGES[8]:
-    st.title("Prediksi Segmen Pelanggan Baru")
+    hero("Prediksi Segmen Pelanggan Baru", "Masukkan data satu pelanggan atau unggah CSV untuk mengetahui segmennya.")
     st.caption("Masukkan data pelanggan baru, aplikasi akan menentukan segmennya berdasarkan model yang dilatih.")
 
     method = st.radio("Model", list(METHOD_NAMES), format_func=METHOD_NAMES.get, horizontal=True)
@@ -1376,7 +1556,7 @@ elif page == PAGES[8]:
 # 10. KESIMPULAN
 # ===========================================================================
 elif page == PAGES[9]:
-    st.title("Kesimpulan")
+    hero("Kesimpulan", "Jawaban untuk setiap tujuan analisis.")
     F2 = ("Annual_Income", "Spending_Score")
     base = {m: run_clustering(df, F2, m, 5) for m in METHOD_NAMES}
     comp = pd.DataFrame([{"Metode": METHOD_NAMES[m], **base[m][2]} for m in METHOD_NAMES]).round(4)
