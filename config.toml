@@ -2,8 +2,8 @@
 base = "light"
 primaryColor = "#8B78E0"
 backgroundColor = "#FBFAFE"
-secondaryBackgroundColor = "#F3EFFB"
-textColor = "#1B2440"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#2B3350"
 font = "sans serif"
 
 [server]
